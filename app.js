@@ -36,7 +36,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function shekel(n) { return "₪" + n.toLocaleString("en-US"); }
+  function usd(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
   function pct(p) { return Math.round((1 - p.price / p.was) * 100); }
 
   function header() {
@@ -98,8 +98,8 @@
         '<button class="wish-btn" data-wish="' + p.id + '" aria-label="Add to wishlist">' + (wished ? "♥" : "♡") + "</button>" +
         '<div class="deal-body">' +
           '<a href="#" class="deal-name">' + esc(p.name) + "</a>" +
-          '<div class="deal-price"><span class="price-now">' + shekel(p.price) + "</span>" +
-          '<span class="price-was">' + (p.section === "drops" ? "was " : "") + shekel(p.was) + "</span></div>" +
+          '<div class="deal-price"><span class="price-now">' + usd(p.price) + "</span>" +
+          '<span class="price-was">' + (p.section === "drops" ? "was " : "") + usd(p.was) + "</span></div>" +
           '<div class="price-note">Sample price</div>' +
         "</div>" +
       "</article>"
