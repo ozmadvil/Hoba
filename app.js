@@ -209,7 +209,7 @@
 
   function rail(items, kind) {
     return (
-      '<div class="rail rail-' + kind + '">' +
+      '<div class="rail at-start rail-' + kind + '">' +
         '<button class="rail-btn prev" data-rail="-1" aria-label="Scroll left">' + I.left + "</button>" +
         '<div class="rail-track">' + items + "</div>" +
         '<button class="rail-btn next" data-rail="1" aria-label="Scroll right">' + I.right + "</button>" +
@@ -459,6 +459,8 @@
         });
       });
     window.addEventListener("resize", syncRails);
+    window.addEventListener("load", syncRails);
+    document.addEventListener("load", function (e) { if (e.target.tagName === "IMG") syncRails(); }, true);
 
     document.addEventListener("click", function (e) {
       var w = e.target.closest("[data-wish]");
