@@ -303,9 +303,9 @@ body[data-page="home"] .band { padding-bottom: 92px; }
   .container { width: calc(100% - 20px); }
   .only-mobile { display: block !important; }
   .band, body[data-page="home"] .band { padding-bottom: 14px; }
-  body[data-page="home"] .band { padding-bottom: 40px; }
-  .hero { margin-top: -40px; }
-  .top-row { padding-top: 6px; min-height: 50px; }
+  body[data-page="home"] .band { padding-bottom: 96px; }
+  .hero { margin-top: -96px; }
+  .top-row { padding-top: 8px; min-height: 52px; margin-bottom: 8px; }
   .burger { display: block; margin-left: -4px; }
   .logo-svg { height: 34px; }
   .top-icons { gap: 14px; }
