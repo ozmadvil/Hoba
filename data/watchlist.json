@@ -1,0 +1,5 @@
+{
+  "_help": "Amazon products to track. Add one entry per product: asin (from the Amazon URL), dept (a department id from data.js), featured (true shows it under Trending deals). name is optional; Keepa's title is used when it is missing.",
+  "marketplace": "com",
+  "products": []
+}

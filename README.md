@@ -1,10 +1,24 @@
 # Hoba
 
-A static price-comparison and deals site. All products and prices are currently samples, in `data.js`.
+A static deals and price-history site, published with GitHub Pages from `main`.
 
-- `index.html` home page
+- `index.html` home page (trending, price drops, record lows, categories, brands)
 - `deals.html` deals by type or department (`?section=` / `?dept=`)
-- `departments.html` all departments
-- `wishlist.html` wishlist (saved in localStorage)
+- `product.html?id=N` product page with price-history chart (1m / 3m / 6m / year)
+- `departments.html`, `wishlist.html` (wishlist is saved in the browser)
 
-Published with GitHub Pages from the `main` branch, root folder.
+## Data
+
+`data/products.json` holds every product and its price history as change points
+(`[["2026-12-01", 49.99], ...]`). Price drops and record lows are worked out from that history in `app.js`.
+While `source` is `"sample"`, the site shows sample banners and tags.
+
+## Real Amazon prices
+
+1. Add products to `data/watchlist.json` (ASIN, department, featured).
+2. Add the repo secret `KEEPA_API_KEY` (Settings → Secrets and variables → Actions).
+3. Optional: add the repo variable `AMAZON_ASSOCIATE_TAG` for affiliate links.
+
+The `Update Amazon prices` workflow then runs every day, or on demand from the Actions tab.
+
+Check the analysis: `node scripts/test-analysis.mjs`
