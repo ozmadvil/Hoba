@@ -22,3 +22,9 @@ While `source` is `"sample"`, the site shows sample banners and tags.
 The `Update Amazon prices` workflow then runs every day, or on demand from the Actions tab.
 
 Check the analysis: `node scripts/test-analysis.mjs`
+
+## Images
+
+Product and department photos in `assets/img/` come from Unsplash and are used under the
+Unsplash License (free to use, no attribution required). Some show the maker's own brand on the
+product itself; swap them for your own product images when real data is connected.

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hoba | Deals, price drops and record lows</title>
+<title>Hoba | Compare deals, price drops and record lows</title>
 <meta name="description" content="Hoba compares prices and shows trending deals, price drops and record-low prices.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -16,87 +16,110 @@
 <main>
   <section class="hero">
     <div class="container">
-      <h1>Find the right moment to buy, without checking ten different stores</h1>
-      <ul class="hero-points">
-        <li>Compare prices across stores</li>
-        <li>Track price drops</li>
-        <li>Save products to your wishlist</li>
-      </ul>
-      <p class="dept-title">Choose a department</p>
-      <div class="dept-grid" data-depts></div>
-      <a class="dept-all" href="departments.html">View all departments →</a>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div><h2>🔥 Trending deals</h2><p>What everyone is looking at right now</p></div>
-        <a class="more-link" href="deals.html?section=trending">More deals</a>
-      </div>
-      <div class="card-grid" data-trending></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div><h2>📉 Price drops</h2><p>Products whose price recently went down</p></div>
-        <a class="more-link" href="deals.html?section=drops">More price drops</a>
-      </div>
-      <div class="card-grid" data-drops></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div><h2>Popular categories</h2><p>What people search for most</p></div>
-        <a class="more-link" href="departments.html">View all categories</a>
-      </div>
-      <div class="chip-list" data-popular></div>
-    </div>
-  </section>
-
-  <section class="why">
-    <div class="container">
-      <div class="section-head"><div><h2>Why Hoba?</h2></div></div>
-      <div class="why-grid">
-        <div class="why-item"><div class="why-icon">🔎</div><h3>Every price in one place</h3><p>Instead of jumping between sites, see the options side by side.</p></div>
-        <div class="why-item"><div class="why-icon">⏰</div><h3>Know when to buy</h3><p>Price history shows whether today's price is really low.</p></div>
-        <div class="why-item"><div class="why-icon">♡</div><h3>Save it for later</h3><p>Add items to your wishlist and come back when it suits you.</p></div>
+      <div class="hero-card" id="search">
+        <h1>Find the best price before you buy</h1>
+        <form class="search" data-search role="search">
+          <input type="search" name="q" placeholder="What are you shopping for today?" aria-label="Search products">
+          <button type="submit" aria-label="Search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M15.6 15.6 21 21"/></svg></button>
+        </form>
+        <ul class="points">
+          <li><svg class="ico check" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.8l5 5L20.5 6.3"/></svg>Real price history</li>
+          <li><svg class="ico check" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.8l5 5L20.5 6.3"/></svg>Price drops spotted daily</li>
+          <li><svg class="ico check" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.8l5 5L20.5 6.3"/></svg>Buy at the right moment</li>
+        </ul>
+        <p class="sample-note" data-sample-note>Products and prices on this site are sample data for now.</p>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section first">
     <div class="container">
-      <div class="section-head"><div><h2>Trending categories</h2><p>What's rising in searches lately</p></div></div>
-      <ul class="link-columns" data-trend-cats></ul>
+      <a class="dept-btn" href="departments.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Choose a department</a>
+      <div class="sec-head hide-mobile"><div><h2>Choose a department</h2><p>Find the best deals on the things you love</p></div></div>
+      <div class="hide-mobile" data-depts></div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="section-head"><div><h2>Everyday deals</h2><p>Things you buy again and again</p></div></div>
-      <div class="everyday-grid" data-everyday></div>
+      <div class="sec-head"><div><h2>Trending deals</h2><p>The deals people are looking at today</p></div><a class="more" href="deals.html?section=trending">View more</a></div>
+      <div data-trending></div>
+      <a class="more-btn" href="deals.html?section=trending">View more</a>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><div><h2>Price drops</h2><p>Recently reduced in price</p></div><a class="more" href="deals.html?section=drops">View more</a></div>
+      <div data-drops></div>
+      <a class="more-btn" href="deals.html?section=drops">View more</a>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><div><h2>Popular categories</h2><p>The categories people shop most</p></div><a class="more" href="departments.html">View more</a></div>
+      <div data-popular></div>
+      <a class="more-btn" href="departments.html">View more</a>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="section-head"><div><h2>Popular brands</h2><p>Deals by brand</p></div></div>
-      <div class="brand-grid" data-brands></div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-head">
-        <div><h2>🏆 Lowest price ever</h2><p>Products at their record-low price</p></div>
-        <a class="more-link" href="deals.html?section=lowest">More record lows</a>
+      <div class="value">
+        <h2>We make it easy to know when a price is really good</h2>
+        <div class="value-row"><svg class="ico big" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 8v48h48"/><path d="M16 42l10-12 9 7 15-19"/><path d="M42 18h8v8"/></svg>
+          <div><h3>See the full price history</h3><p>Every product has a chart of how its price moved, so you can tell a real deal from a price that was raised and then cut.</p></div></div>
+        <div class="value-row"><svg class="ico big" viewBox="0 0 64 64" aria-hidden="true"><circle cx="18" cy="12" r="5"/><circle cx="46" cy="52" r="5"/><path d="M18 17v30a5 5 0 0 0 5 5h12M30 44l6 8-6 8M46 47V17a5 5 0 0 0-5-5H29M34 4l-6 8 6 8"/></svg>
+          <div><h3>Honest and independent</h3><p>We show the lowest, highest and average price side by side. No paid rankings and no made-up discounts.</p></div></div>
+        <div class="value-row"><svg class="ico big" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30V12a4 4 0 0 1 4-4h18l26 26-22 22z"/><circle cx="20" cy="20" r="4"/></svg>
+          <div><h3>Drops and record lows in one place</h3><p>We check prices every day and collect the biggest drops and the lowest prices ever, so you don't have to keep looking.</p></div></div>
       </div>
-      <div class="card-grid" data-lowest></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><div><h2>Trending categories</h2><p>What's rising in searches lately</p></div></div>
+      <div data-trend-cats></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><div><h2>Everyday deals</h2><p>Save on the things you buy again and again</p></div></div>
+      <div data-everyday></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><div><h2>Popular brands</h2><p>Deals from the brands people love</p></div></div>
+      <div data-brands></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><div><h2>Record-low prices</h2><p>Never this cheap before</p></div><a class="more" href="deals.html?section=lowest">View more</a></div>
+      <div data-lowest></div>
+      <a class="more-btn" href="deals.html?section=lowest">View more</a>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><div><h2>Big savings</h2><p>Furthest below their usual price</p></div><a class="more" href="deals.html">View more</a></div>
+      <div data-savings></div>
+      <a class="more-btn" href="deals.html">View more</a>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><div><h2>Top deals under $60</h2><p>Popular deals at a small price</p></div><a class="more" href="deals.html">View more</a></div>
+      <div data-under60></div>
+      <a class="more-btn" href="deals.html">View more</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head"><div><h2>Shop the best brands</h2><p>Get inspired</p></div></div>
+      <ul class="brand-links" data-finest></ul>
     </div>
   </section>
 </main>

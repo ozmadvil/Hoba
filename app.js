@@ -4,15 +4,41 @@
   var DAY = 86400000;
   var STORE = { products: [], source: "sample", updated: null };
 
+  /* ---------- icons (our own drawings) ---------- */
+  function svg(vb, body, cls) {
+    return '<svg class="' + (cls || "ico") + '" viewBox="' + vb + '" aria-hidden="true" focusable="false">' + body + "</svg>";
+  }
+  var I = {
+    heart: svg("0 0 24 24", '<path d="M12 20.5s-7.6-4.7-9.3-9.4C1.4 7.5 3.6 4 7.1 4c2.1 0 3.8 1.2 4.9 2.9C13.1 5.2 14.8 4 16.9 4c3.5 0 5.7 3.5 4.4 7.1-1.7 4.7-9.3 9.4-9.3 9.4z"/>'),
+    user: svg("0 0 24 24", '<circle cx="12" cy="8" r="4.2"/><path d="M3.8 21c.6-4.3 4-6.8 8.2-6.8s7.6 2.5 8.2 6.8"/>'),
+    search: svg("0 0 24 24", '<circle cx="10.5" cy="10.5" r="6.8"/><path d="M15.6 15.6 21 21"/>'),
+    menu: svg("0 0 24 24", '<path d="M3 6h18M3 12h18M3 18h18"/>'),
+    close: svg("0 0 24 24", '<path d="M5 5l14 14M19 5 5 19"/>'),
+    check: svg("0 0 24 24", '<path d="M4 12.8l5 5L20.5 6.3"/>', "ico check"),
+    left: svg("0 0 24 24", '<path d="M15 5l-7 7 7 7"/>'),
+    right: svg("0 0 24 24", '<path d="M9 5l7 7-7 7"/>'),
+    grid: svg("0 0 24 24", '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'),
+    tag: svg("0 0 64 64", '<path d="M8 30V12a4 4 0 0 1 4-4h18l26 26-22 22z"/><circle cx="20" cy="20" r="4"/>', "ico big"),
+    compare: svg("0 0 64 64", '<circle cx="18" cy="12" r="5"/><circle cx="46" cy="52" r="5"/><path d="M18 17v30a5 5 0 0 0 5 5h12M30 44l6 8-6 8M46 47V17a5 5 0 0 0-5-5H29M34 4l-6 8 6 8"/>', "ico big"),
+    chart: svg("0 0 64 64", '<path d="M8 8v48h48"/><path d="M16 42l10-12 9 7 15-19"/><path d="M42 18h8v8"/>', "ico big"),
+    spray: svg("0 0 64 64", '<path d="M21 28h20v26a4 4 0 0 1-4 4H25a4 4 0 0 1-4-4zM25 28v-7h12v7M29 21v-7h13l5 4M47 12v2M52 16h-2M51 10l-2 2"/>', "ico tile"),
+    washer: svg("0 0 64 64", '<rect x="12" y="6" width="40" height="52" rx="5"/><path d="M12 18h40"/><circle cx="32" cy="38" r="12"/><path d="M24 40c4-3 8 3 16-1"/><circle cx="19" cy="12" r="1.5"/><circle cx="25" cy="12" r="1.5"/>', "ico tile"),
+    baby: svg("0 0 64 64", '<path d="M23 26h18v26a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6zM26 26v-6h12v6M29 20v-6a3 3 0 0 1 6 0v6M23 36h8M23 44h8"/>', "ico tile"),
+    paw: svg("0 0 64 64", '<path d="M32 33c-8 0-15 9-15 15 0 5 4 7 8 7 3 0 5-2 7-2s4 2 7 2c4 0 8-2 8-7 0-6-7-15-15-15z"/><ellipse cx="17" cy="27" rx="4.5" ry="6"/><ellipse cx="26" cy="17" rx="4.5" ry="6"/><ellipse cx="38" cy="17" rx="4.5" ry="6"/><ellipse cx="47" cy="27" rx="4.5" ry="6"/>', "ico tile"),
+    bottle: svg("0 0 64 64", '<path d="M22 30h20v24a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4zM27 30v-7h10v7M32 23v-9h11M43 14v4M27 42h10"/>', "ico tile"),
+    battery: svg("0 0 64 64", '<rect x="8" y="20" width="42" height="24" rx="4"/><path d="M50 27h5v10h-5M31 24l-6 9h9l-6 9"/>', "ico tile"),
+    pencil: svg("0 0 64 64", '<path d="M12 52l4-13 27-27 9 9-27 27zM38 17l9 9M16 39l9 9"/>', "ico tile")
+  };
+
   var LOGO =
-    '<svg viewBox="0 0 150 44" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hoba">' +
-      '<g transform="rotate(-12 22 22)">' +
-        '<path d="M8 10 h22 l10 12 l-10 12 h-22 a4 4 0 0 1 -4 -4 v-16 a4 4 0 0 1 4 -4z" fill="#ffcf3f"/>' +
-        '<circle cx="31" cy="22" r="3.2" fill="#5b3df5"/>' +
-        '<text x="16" y="28" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="17" fill="#5b3df5">!</text>' +
-      '</g>' +
-      '<text x="48" y="31" font-family="Arial Rounded MT Bold, Arial Black, Arial, sans-serif" font-weight="900" font-size="27" fill="#1d1a3a" letter-spacing="-0.5">Hoba</text>' +
-    '</svg>';
+    '<svg class="logo-svg" viewBox="0 0 132 42" role="img" aria-label="Hoba">' +
+      '<g transform="rotate(-14 20 21)">' +
+        '<path d="M5 10h21l10 11-10 11H5a3.5 3.5 0 0 1-3.5-3.5v-15A3.5 3.5 0 0 1 5 10z" fill="#ffcf3f"/>' +
+        '<circle cx="27" cy="21" r="2.8" fill="#4b2fd6"/>' +
+        '<path d="M13.5 13.5h4.2l-.7 9.5h-2.8zM15.6 25.3a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2z" fill="#4b2fd6"/>' +
+      "</g>" +
+      '<text x="42" y="31" class="logo-word">hoba</text>' +
+    "</svg>";
 
   /* ---------- helpers ---------- */
   function esc(s) {
@@ -21,8 +47,9 @@
     });
   }
   function usd(n) {
-    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
+  function usd0(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
   function fmtDate(d) {
     return new Date(d).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   }
@@ -77,6 +104,7 @@
     a.dropPct = a.isDrop ? Math.round((1 - current / week) * 100) : 0;
     a.isLowest = spanDays >= 60 && current <= lowest + 0.001;
     a.belowAvgPct = Math.round((1 - current / avg90) * 100);
+    a.saving = Math.max(0, avg90 - current);
     a.level = highest > lowest ? (current - lowest) / (highest - lowest) : 0;
     a.verdict = a.level <= 0.2 ? "good" : a.level <= 0.6 ? "fair" : "high";
     return a;
@@ -84,24 +112,47 @@
 
   /* ---------- layout pieces ---------- */
   function header() {
-    var nav = D.departments.slice(0, 9).map(function (d) {
-      return '<li><a href="deals.html?dept=' + d.id + '">' + d.icon + " " + esc(d.name) + "</a></li>";
+    var nav = D.menu.map(function (m) {
+      return '<li><a href="deals.html?dept=' + m[0] + '">' + esc(m[1]) + "</a></li>";
+    }).join("");
+    var drawer = D.departments.map(function (d) {
+      return '<li><a href="deals.html?dept=' + d.id + '"><span class="dr-ico">' + d.icon + "</span>" + esc(d.name) + "</a></li>";
     }).join("");
     return (
-      '<div class="sample-bar" data-sample-bar>Site under construction: products and prices shown are samples only</div>' +
-      '<header class="site-header"><div class="container">' +
-        '<div class="header-inner">' +
-          '<a class="logo" href="index.html">' + LOGO + "</a>" +
-          '<div class="header-actions">' +
-            '<a class="header-link" href="wishlist.html">♡ <span class="label">Wishlist</span> <span class="wish-count" data-wish-count>0</span></a>' +
-            '<a class="header-link" href="#" title="Coming soon">👤 <span class="label">Account</span></a>' +
-            '<button class="menu-toggle" aria-label="Menu" aria-expanded="false" data-menu-toggle>☰</button>' +
+      '<header class="site-header">' +
+        '<div class="band"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>' +
+          '<div class="container">' +
+            '<div class="top-row">' +
+              '<button class="burger" data-menu-toggle aria-label="Open menu">' + I.menu + "</button>" +
+              '<a class="logo" href="index.html">' + LOGO + "</a>" +
+              '<ul class="top-icons">' +
+                '<li class="only-mobile"><a href="index.html#search" class="icon-link" aria-label="Search">' + I.search + "</a></li>" +
+                '<li><a href="wishlist.html" class="icon-link"><span class="ico-wrap">' + I.heart +
+                  '<span class="count" data-wish-count>0</span></span><span class="lbl">Wishlist</span></a></li>' +
+                '<li><a href="#" class="icon-link" title="Coming soon">' + I.user + '<span class="lbl">Account</span></a></li>' +
+              "</ul>" +
+            "</div>" +
+            '<nav class="main-nav" aria-label="Main"><ul>' +
+              '<li><button class="menu-btn" data-menu-toggle>' + I.menu + "<span>menu</span></button></li>" +
+              nav +
+              '<li><a class="top-deals" href="deals.html">top deals</a></li>' +
+            "</ul></nav>" +
           "</div>" +
         "</div>" +
-      "</div>" +
-      '<nav class="main-nav" data-menu><div class="container"><ul>' + nav +
-        '<li><a href="departments.html"><strong>All departments</strong></a></li>' +
-      "</ul></div></nav></header>"
+        '<div class="drawer" data-menu aria-hidden="true">' +
+          '<div class="drawer-panel">' +
+            '<div class="drawer-head"><a class="logo" href="index.html">' + LOGO + '</a><button class="drawer-close" data-menu-toggle aria-label="Close menu">' + I.close + "</button></div>" +
+            '<p class="drawer-title">Departments</p><ul class="drawer-list">' + drawer + "</ul>" +
+            '<p class="drawer-title">Deals</p><ul class="drawer-list plain">' +
+              '<li><a href="deals.html?section=trending">Trending deals</a></li>' +
+              '<li><a href="deals.html?section=drops">Price drops</a></li>' +
+              '<li><a href="deals.html?section=lowest">Record-low prices</a></li>' +
+              '<li><a href="wishlist.html">My wishlist</a></li>' +
+            "</ul>" +
+          "</div>" +
+          '<div class="drawer-shade" data-menu-toggle></div>' +
+        "</div>" +
+      "</header>"
     );
   }
 
@@ -114,48 +165,64 @@
         '<div class="footer-grid">' +
           "<div><h4>Departments</h4><ul>" + depts + "</ul></div>" +
           '<div><h4>My account</h4><ul><li><a href="wishlist.html">Wishlist</a></li><li><a href="#">Log in</a></li><li><a href="#">Sign up</a></li></ul></div>' +
-          '<div><h4>About Hoba</h4><ul><li><a href="#">About us</a></li><li><a href="#">How it works</a></li><li><a href="#">FAQ</a></li><li><a href="#">Contact</a></li></ul></div>' +
-          '<div><h4>Deals</h4><ul>' +
-            '<li><a href="deals.html?section=trending">Trending deals</a></li>' +
-            '<li><a href="deals.html?section=drops">Price drops</a></li>' +
-            '<li><a href="deals.html?section=lowest">Lowest price ever</a></li>' +
-          "</ul></div>" +
-          '<div><h4>General</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Disclaimer</a></li><li><a href="#">Affiliate disclosure</a></li></ul></div>' +
+          '<div><h4>About Hoba</h4><ul><li><a href="#">About us</a></li><li><a href="#">How it works</a></li><li><a href="#">FAQs</a></li><li><a href="#">Contact</a></li></ul>' +
+            '<h4 class="gap">Hoba for shops</h4><ul><li><a href="#">Partner with us</a></li></ul></div>' +
+          '<div><h4>General</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Disclaimer</a></li><li><a href="#">Affiliate disclosure</a></li><li><a href="#">Notice &amp; takedown</a></li></ul></div>' +
         "</div>" +
-        '<div class="footer-note">© ' + new Date().getFullYear() +
-          " Hoba. Prices change often and are set by each store." +
-          (isSample() ? " Products and prices shown now are samples." : " As an Amazon Associate, Hoba may earn from qualifying purchases.") +
+        '<div class="footer-note">' +
+          (isSample()
+            ? "Products and prices shown on Hoba right now are sample data while the site is being built."
+            : "Prices change often and are set by each store. As an Amazon Associate, Hoba may earn from qualifying purchases.") +
         "</div>" +
+        '<div class="copyright">© ' + new Date().getFullYear() + " Hoba</div>" +
       "</div></footer>"
     );
   }
 
-  function card(p) {
+  /* mode: which list the card sits in, so the badge says what matters there */
+  function card(p, mode) {
     var a = analyse(p); if (!a) return "";
     var wished = getWish().indexOf(p.id) !== -1;
-    var badges = "", sub = "";
-    if (a.isDrop) {
-      badges += '<span class="badge">-' + a.dropPct + "%</span>" + '<span class="badge drop">Price drop</span>';
-      sub = '<span class="price-was">was ' + usd(a.weekAgo) + "</span>";
-    } else if (a.belowAvgPct >= 5) {
-      badges += '<span class="badge">-' + a.belowAvgPct + "%</span>";
-    }
-    if (a.isLowest) badges += '<span class="badge low">Lowest ever</span>';
-    var note = a.isDrop ? "Dropped this week" : "90-day avg " + usd(Math.round(a.avg90 * 100) / 100);
-    var img = p.image ? '<img src="' + esc(p.image) + '" alt="" loading="lazy">' : (p.icon || "🛍️");
+    var dept = deptById(p.dept);
+    var badge = "";
+    if (a.isDrop) badge = mode === "drops" ? a.dropPct + "% price drop" : "-" + a.dropPct + "%";
+    else if (a.isLowest) badge = mode === "lowest" ? "record low" : "lowest price";
+    else if (a.belowAvgPct >= 3) badge = "save " + usd0(a.saving);
+    var was = a.isDrop ? '<span class="was">was ' + usd(a.weekAgo) + "</span>" : "";
+    var img = p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' : '<span class="img-ico">' + (p.icon || "🛍️") + "</span>";
+    var href = "product.html?id=" + p.id;
     return (
-      '<article class="deal-card">' +
-        '<a href="product.html?id=' + p.id + '" class="deal-img" aria-label="' + esc(p.name) + '">' + img + "</a>" +
-        '<div class="badges">' + badges + "</div>" +
-        (isSample() ? '<span class="sample-tag">Sample</span>' : "") +
-        '<button class="wish-btn" data-wish="' + p.id + '" aria-label="Add to wishlist">' + (wished ? "♥" : "♡") + "</button>" +
-        '<div class="deal-body">' +
-          '<a href="product.html?id=' + p.id + '" class="deal-name">' + esc(p.name) + "</a>" +
-          '<div class="deal-price"><span class="price-now">' + usd(a.current) + "</span>" + sub + "</div>" +
-          '<div class="price-note">' + note + "</div>" +
+      '<article class="card">' +
+        '<div class="card-img">' +
+          '<a href="' + href + '" tabindex="-1">' + img + "</a>" +
+          (badge ? '<span class="badge">' + badge + "</span>" : "") +
+          (isSample() ? '<span class="sample-tag">sample</span>' : "") +
+          '<button class="heart' + (wished ? " on" : "") + '" data-wish="' + p.id + '" aria-label="Save to wishlist">' + I.heart + "</button>" +
         "</div>" +
+        '<h3 class="card-title"><a href="' + href + '">' +
+          '<span class="card-brand">' + esc(dept ? dept.name : "Hoba pick") + "</span>" +
+          '<span class="card-name">' + esc(p.name) + "</span></a></h3>" +
+        '<div class="card-price"><span class="now">' + usd(a.current) + "</span>" + was + "</div>" +
       "</article>"
     );
+  }
+
+  function rail(items, kind) {
+    return (
+      '<div class="rail rail-' + kind + '">' +
+        '<button class="rail-btn prev" data-rail="-1" aria-label="Scroll left">' + I.left + "</button>" +
+        '<div class="rail-track">' + items + "</div>" +
+        '<button class="rail-btn next" data-rail="1" aria-label="Scroll right">' + I.right + "</button>" +
+      "</div>"
+    );
+  }
+  function syncRails() {
+    document.querySelectorAll(".rail").forEach(function (r) {
+      var t = r.querySelector(".rail-track"); if (!t) return;
+      var max = t.scrollWidth - t.clientWidth;
+      r.classList.toggle("at-start", t.scrollLeft <= 2);
+      r.classList.toggle("at-end", t.scrollLeft >= max - 2);
+    });
   }
 
   function renderInto(sel, html) { var el = document.querySelector(sel); if (el) el.innerHTML = html; }
@@ -163,67 +230,87 @@
   function bySection(section) {
     return STORE.products.filter(function (p) {
       var a = analyse(p); if (!a) return false;
-      if (section === "trending") return p.featured;
+      if (section === "trending") return true;
       if (section === "drops") return a.isDrop;
       if (section === "lowest") return a.isLowest;
+      if (section === "savings") return a.belowAvgPct >= 5;
+      if (section === "under60") return a.current < 60;
       return true;
     });
+  }
+  function sorted(section) {
+    var list = bySection(section).slice();
+    var key = {
+      trending: function (p) { return p.featured ? 1 : 0; },
+      drops: function (p) { return analyse(p).dropPct; },
+      savings: function (p) { return analyse(p).belowAvgPct; },
+      under60: function (p) { return -analyse(p).current; }
+    }[section];
+    if (key) list.sort(function (x, y) { return key(y) - key(x); });
+    return list;
+  }
+
+  function tile(href, img, label, cls) {
+    return '<a class="tile ' + (cls || "") + '" href="' + href + '">' +
+      (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : "") +
+      '<span class="tile-label">' + esc(label) + "</span></a>";
   }
 
   /* ---------- pages ---------- */
   function home() {
-    renderInto("[data-depts]", D.departments.slice(0, 9).map(function (d) {
-      return '<a class="dept-tile" href="deals.html?dept=' + d.id + '"><div class="dept-icon">' + d.icon +
-        '</div><div class="dept-name">' + esc(d.name) + "</div></a>";
+    renderInto("[data-depts]", rail(D.departments.filter(function (d) { return d.img; }).map(function (d) {
+      return tile("deals.html?dept=" + d.id, d.img, d.name, "photo");
+    }).join(""), "tiles"));
+    ["trending", "drops", "lowest", "savings", "under60"].forEach(function (s) {
+      renderInto("[data-" + s + "]", rail(sorted(s).slice(0, 12).map(function (p) { return card(p, s); }).join(""), "cards"));
+    });
+    renderInto("[data-popular]", rail(D.popularCategories.map(function (c) {
+      return tile("deals.html?dept=" + c.dept, c.img, c.name, "tint");
+    }).join(""), "tiles"));
+    renderInto("[data-trend-cats]", rail(D.trendingCategories.map(function (c) {
+      return '<a class="pill" href="deals.html">' + esc(c) + "</a>";
+    }).join(""), "pills"));
+    renderInto("[data-everyday]", rail(D.everyday.map(function (e) {
+      return '<a class="tile tint icon-tile" href="deals.html">' + (I[e.icon] || "") + '<span class="tile-label">' + esc(e.name) + "</span></a>";
+    }).join(""), "tiles"));
+    renderInto("[data-brands]", rail(D.brands.map(function (b) {
+      return '<a class="brand-box" href="deals.html"><span>' + esc(b) + "</span></a>";
+    }).join(""), "brands"));
+    renderInto("[data-finest]", D.finestBrands.map(function (b) {
+      return '<li><a href="deals.html">' + esc(b) + "</a></li>";
     }).join(""));
-    // Each product appears once on the home page: trending first, then drops, then record lows.
-    var shown = {};
-    function pick(section, sortKey) {
-      var list = bySection(section).filter(function (p) { return !shown[p.id]; });
-      if (sortKey) list.sort(function (x, y) { return analyse(y)[sortKey] - analyse(x)[sortKey]; });
-      list = list.slice(0, 5);
-      list.forEach(function (p) { shown[p.id] = true; });
-      return list.map(card).join("");
-    }
-    renderInto("[data-trending]", pick("trending"));
-    renderInto("[data-drops]", pick("drops", "dropPct"));
-    renderInto("[data-lowest]", pick("lowest"));
-    renderInto("[data-popular]", D.popularCategories.map(function (c) { return '<a class="chip" href="#">' + esc(c) + "</a>"; }).join(""));
-    renderInto("[data-trend-cats]", D.trendingCategories.map(function (c) { return '<li><a href="#">' + esc(c) + "</a></li>"; }).join(""));
-    renderInto("[data-everyday]", D.everyday.map(function (e) {
-      return '<a class="everyday-tile" href="#"><span>' + e.icon + "</span>" + esc(e.name) + "</a>";
-    }).join(""));
-    renderInto("[data-brands]", D.brands.map(function (b) { return '<a class="brand-tile" href="#">' + esc(b) + "</a>"; }).join(""));
   }
 
   function deals() {
     var params = new URLSearchParams(location.search);
     var section = params.get("section") || "";
     var dept = params.get("dept") || "";
-    var titles = { trending: "Trending deals", drops: "Price drops", lowest: "Lowest price ever" };
+    var q = (params.get("q") || "").toLowerCase();
+    var titles = { trending: "Trending deals", drops: "Price drops", lowest: "Record-low prices" };
     var deptObj = deptById(dept);
-    renderInto("[data-page-title]", esc(deptObj ? deptObj.name : (titles[section] || "All deals")));
-    var filters = [["", "All"], ["trending", "Trending"], ["drops", "Price drops"], ["lowest", "Lowest ever"]];
+    renderInto("[data-page-title]", q ? "Results for “" + esc(params.get("q")) + "”" : esc(deptObj ? deptObj.name : (titles[section] || "Top deals")));
+    var filters = [["", "All"], ["drops", "Price drops"], ["lowest", "Record lows"]];
     renderInto("[data-filters]", filters.map(function (f) {
       var href = "deals.html?" + (dept ? "dept=" + encodeURIComponent(dept) + "&" : "") + (f[0] ? "section=" + f[0] : "");
-      return '<a class="filter-btn' + (f[0] === section ? " active" : "") + '" href="' + href + '">' + f[1] + "</a>";
+      return '<a class="pill' + (f[0] === (section === "trending" ? "" : section) ? " active" : "") + '" href="' + href + '">' + f[1] + "</a>";
     }).join(""));
-    var list = bySection(section).filter(function (p) { return !dept || p.dept === dept; });
-    renderInto("[data-deals]", list.length ? list.map(card).join("") :
-      '<div class="empty" style="grid-column:1/-1"><div class="big">🔍</div><p>No products here yet.</p><a class="btn" href="deals.html">See all deals</a></div>');
+    var list = sorted(section || "trending").filter(function (p) { return (!dept || p.dept === dept) && (!q || (p.name + " " + p.dept).toLowerCase().indexOf(q) !== -1); });
+    renderInto("[data-deals]", list.length ? list.map(function (p) { return card(p, section); }).join("") :
+      '<div class="empty"><p>No products here yet.</p><a class="btn" href="deals.html">See all deals</a></div>');
   }
 
   function departments() {
     renderInto("[data-all-depts]", D.departments.map(function (d) {
-      return '<a class="dept-page-tile" href="deals.html?dept=' + d.id + '"><span>' + d.icon + "</span>" + esc(d.name) + "</a>";
+      return d.img ? tile("deals.html?dept=" + d.id, d.img, d.name, "photo")
+        : '<a class="tile tint emoji-tile" href="deals.html?dept=' + d.id + '"><span class="emoji">' + d.icon + '</span><span class="tile-label">' + esc(d.name) + "</span></a>";
     }).join(""));
   }
 
   function wishlist() {
     var ids = getWish();
     var list = STORE.products.filter(function (p) { return ids.indexOf(p.id) !== -1; });
-    renderInto("[data-wishlist]", list.length ? list.map(card).join("") :
-      '<div class="empty" style="grid-column:1/-1"><div class="big">♡</div><p>Your wishlist is empty. Tap the heart on a product card to save it here.</p><a class="btn" href="index.html">Browse deals</a></div>');
+    renderInto("[data-wishlist]", list.length ? list.map(function (p) { return card(p); }).join("") :
+      '<div class="empty"><p>Your wishlist is empty. Tap the heart on a product to save it here.</p><a class="btn" href="index.html">Browse deals</a></div>');
   }
 
   /* ---------- product page + chart ---------- */
@@ -269,7 +356,7 @@
     var id = Number(new URLSearchParams(location.search).get("id"));
     var p = STORE.products.find(function (x) { return x.id === id; });
     if (!p || !analyse(p)) {
-      renderInto("[data-product]", '<div class="empty"><div class="big">🔍</div><p>Product not found.</p><a class="btn" href="index.html">Back to deals</a></div>');
+      renderInto("[data-product]", '<div class="empty"><p>Product not found.</p><a class="btn" href="index.html">Back to deals</a></div>');
       return;
     }
     var a = analyse(p);
@@ -311,17 +398,17 @@
         "</div>" +
       "</div>" +
       '<section class="history">' +
-        '<div class="section-head"><div><h2>Price history</h2><p>How the Amazon price changed over time</p></div>' +
-          '<button class="btn btn-ghost" title="Coming soon" disabled>🔔 Set price alert</button></div>' +
+        '<div class="sec-head"><div><h2>Price history</h2><p>How the Amazon price changed over time</p></div>' +
+          '<button class="btn btn-ghost" title="Coming soon" disabled>Set price alert</button></div>' +
         '<div class="range-tabs" data-ranges>' +
           '<button data-range="30">1m</button><button data-range="90">3m</button><button data-range="180">6m</button><button data-range="365" class="active">Year</button>' +
         "</div>" +
         '<div class="chart-wrap" data-chart></div>' +
         '<div class="stats" data-stats></div>' +
       "</section>" +
-      '<section class="section"><div class="section-head"><div><h2>More in ' + esc(dept ? dept.name : "deals") + "</h2></div>" +
-        '<a class="more-link" href="deals.html?dept=' + encodeURIComponent(p.dept) + '">View all</a></div>' +
-        '<div class="card-grid">' + STORE.products.filter(function (x) { return x.dept === p.dept && x.id !== p.id; }).slice(0, 5).map(card).join("") + "</div></section>";
+      '<section class="section"><div class="sec-head"><div><h2>More in ' + esc(dept ? dept.name : "deals") + "</h2></div>" +
+        '<a class="more" href="deals.html?dept=' + encodeURIComponent(p.dept) + '">View all</a></div>' +
+        '<div class="card-grid">' + STORE.products.filter(function (x) { return x.dept === p.dept && x.id !== p.id; }).slice(0, 6).map(function (q) { return card(q); }).join("") + "</div></section>";
     renderInto("[data-product]", html);
 
     function drawRange(days) {
@@ -346,6 +433,7 @@
     });
   }
 
+
   /* ---------- boot ---------- */
   function boot() {
     renderInto("[data-header]", header());
@@ -357,7 +445,7 @@
         STORE.products = data.products || [];
         STORE.source = data.source || "sample";
         STORE.updated = data.updated || null;
-        if (!isSample()) { var bar = document.querySelector("[data-sample-bar]"); if (bar) bar.remove(); }
+        document.querySelectorAll("[data-sample-note]").forEach(function (el) { if (!isSample()) el.remove(); });
         renderInto("[data-footer]", footer());
         if (page === "home") home();
         if (page === "deals") deals();
@@ -365,7 +453,12 @@
         if (page === "wishlist") wishlist();
         if (page === "product") product();
         updateWishCount();
+        syncRails();
+        document.querySelectorAll(".rail-track").forEach(function (t) {
+          t.addEventListener("scroll", syncRails, { passive: true });
+        });
       });
+    window.addEventListener("resize", syncRails);
 
     document.addEventListener("click", function (e) {
       var w = e.target.closest("[data-wish]");
@@ -373,16 +466,33 @@
         e.preventDefault();
         var added = toggleWish(Number(w.getAttribute("data-wish")));
         if (w.classList.contains("btn")) w.textContent = added ? "♥ Saved" : "♡ Save";
-        else w.textContent = added ? "♥" : "♡";
+        else w.classList.toggle("on", added);
         if (page === "wishlist") wishlist();
+        return;
+      }
+      var r = e.target.closest("[data-rail]");
+      if (r) {
+        var track = r.parentNode.querySelector(".rail-track");
+        track.scrollBy({ left: Number(r.getAttribute("data-rail")) * track.clientWidth * 0.8, behavior: "smooth" });
         return;
       }
       var t = e.target.closest("[data-menu-toggle]");
       if (t) {
         var m = document.querySelector("[data-menu]");
         var open = m.classList.toggle("open");
-        t.setAttribute("aria-expanded", open ? "true" : "false");
+        m.setAttribute("aria-hidden", open ? "false" : "true");
+        document.body.classList.toggle("no-scroll", open);
       }
+    });
+    document.addEventListener("keydown", function (e) {
+      var m = document.querySelector("[data-menu].open");
+      if (e.key === "Escape" && m) { m.classList.remove("open"); document.body.classList.remove("no-scroll"); }
+    });
+    var form = document.querySelector("[data-search]");
+    if (form) form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var q = form.querySelector("input").value.trim();
+      location.href = "deals.html" + (q ? "?q=" + encodeURIComponent(q) : "");
     });
   }
 
