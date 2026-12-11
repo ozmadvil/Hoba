@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hoba | Deals, price drops and record lows</title>
+<meta name="description" content="Hoba compares prices and shows trending deals, price drops and record-low prices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+<div data-header></div>
+<main>
+  <section class="hero">
+    <div class="container">
+      <h1>Find the right moment to buy, without checking ten different stores</h1>
+      <ul class="hero-points">
+        <li>Compare prices across stores</li>
+        <li>Track price drops</li>
+        <li>Save products to your wishlist</li>
+      </ul>
+      <p class="dept-title">Choose a department</p>
+      <div class="dept-grid" data-depts></div>
+      <a class="dept-all" href="departments.html">View all departments →</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><h2>🔥 Trending deals</h2><p>What everyone is looking at right now</p></div>
+        <a class="more-link" href="deals.html?section=trending">More deals</a>
+      </div>
+      <div class="card-grid" data-trending></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><h2>📉 Price drops</h2><p>Products whose price recently went down</p></div>
+        <a class="more-link" href="deals.html?section=drops">More price drops</a>
+      </div>
+      <div class="card-grid" data-drops></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><h2>Popular categories</h2><p>What people search for most</p></div>
+        <a class="more-link" href="departments.html">View all categories</a>
+      </div>
+      <div class="chip-list" data-popular></div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="container">
+      <div class="section-head"><div><h2>Why Hoba?</h2></div></div>
+      <div class="why-grid">
+        <div class="why-item"><div class="why-icon">🔎</div><h3>Every price in one place</h3><p>Instead of jumping between sites, see the options side by side.</p></div>
+        <div class="why-item"><div class="why-icon">⏰</div><h3>Know when to buy</h3><p>Price history shows whether today's price is really low.</p></div>
+        <div class="why-item"><div class="why-icon">♡</div><h3>Save it for later</h3><p>Add items to your wishlist and come back when it suits you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><h2>Trending categories</h2><p>What's rising in searches lately</p></div></div>
+      <ul class="link-columns" data-trend-cats></ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><h2>Everyday deals</h2><p>Things you buy again and again</p></div></div>
+      <div class="everyday-grid" data-everyday></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><h2>Popular brands</h2><p>Deals by brand</p></div></div>
+      <div class="brand-grid" data-brands></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><h2>🏆 Lowest price ever</h2><p>Products at their record-low price</p></div>
+        <a class="more-link" href="deals.html?section=lowest">More record lows</a>
+      </div>
+      <div class="card-grid" data-lowest></div>
+    </div>
+  </section>
+</main>
+<div data-footer></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
