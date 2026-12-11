@@ -21,13 +21,13 @@
     tag: svg("0 0 64 64", '<path d="M8 30V12a4 4 0 0 1 4-4h18l26 26-22 22z"/><circle cx="20" cy="20" r="4"/>', "ico big"),
     compare: svg("0 0 64 64", '<circle cx="18" cy="12" r="5"/><circle cx="46" cy="52" r="5"/><path d="M18 17v30a5 5 0 0 0 5 5h12M30 44l6 8-6 8M46 47V17a5 5 0 0 0-5-5H29M34 4l-6 8 6 8"/>', "ico big"),
     chart: svg("0 0 64 64", '<path d="M8 8v48h48"/><path d="M16 42l10-12 9 7 15-19"/><path d="M42 18h8v8"/>', "ico big"),
-    spray: svg("0 0 64 64", '<path d="M21 28h20v26a4 4 0 0 1-4 4H25a4 4 0 0 1-4-4zM25 28v-7h12v7M29 21v-7h13l5 4M47 12v2M52 16h-2M51 10l-2 2"/>', "ico tile"),
-    washer: svg("0 0 64 64", '<rect x="12" y="6" width="40" height="52" rx="5"/><path d="M12 18h40"/><circle cx="32" cy="38" r="12"/><path d="M24 40c4-3 8 3 16-1"/><circle cx="19" cy="12" r="1.5"/><circle cx="25" cy="12" r="1.5"/>', "ico tile"),
-    baby: svg("0 0 64 64", '<path d="M23 26h18v26a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6zM26 26v-6h12v6M29 20v-6a3 3 0 0 1 6 0v6M23 36h8M23 44h8"/>', "ico tile"),
-    paw: svg("0 0 64 64", '<path d="M32 33c-8 0-15 9-15 15 0 5 4 7 8 7 3 0 5-2 7-2s4 2 7 2c4 0 8-2 8-7 0-6-7-15-15-15z"/><ellipse cx="17" cy="27" rx="4.5" ry="6"/><ellipse cx="26" cy="17" rx="4.5" ry="6"/><ellipse cx="38" cy="17" rx="4.5" ry="6"/><ellipse cx="47" cy="27" rx="4.5" ry="6"/>', "ico tile"),
-    bottle: svg("0 0 64 64", '<path d="M22 30h20v24a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4zM27 30v-7h10v7M32 23v-9h11M43 14v4M27 42h10"/>', "ico tile"),
-    battery: svg("0 0 64 64", '<rect x="8" y="20" width="42" height="24" rx="4"/><path d="M50 27h5v10h-5M31 24l-6 9h9l-6 9"/>', "ico tile"),
-    pencil: svg("0 0 64 64", '<path d="M12 52l4-13 27-27 9 9-27 27zM38 17l9 9M16 39l9 9"/>', "ico tile")
+    spray: svg("0 0 64 64", '<path d="M21 28h20v26a4 4 0 0 1-4 4H25a4 4 0 0 1-4-4zM25 28v-7h12v7M29 21v-7h13l5 4M47 12v2M52 16h-2M51 10l-2 2"/>', "tile-ico"),
+    washer: svg("0 0 64 64", '<rect x="12" y="6" width="40" height="52" rx="5"/><path d="M12 18h40"/><circle cx="32" cy="38" r="12"/><path d="M24 40c4-3 8 3 16-1"/><circle cx="19" cy="12" r="1.5"/><circle cx="25" cy="12" r="1.5"/>', "tile-ico"),
+    baby: svg("0 0 64 64", '<path d="M23 26h18v26a6 6 0 0 1-6 6h-6a6 6 0 0 1-6-6zM26 26v-6h12v6M29 20v-6a3 3 0 0 1 6 0v6M23 36h8M23 44h8"/>', "tile-ico"),
+    paw: svg("0 0 64 64", '<path d="M32 33c-8 0-15 9-15 15 0 5 4 7 8 7 3 0 5-2 7-2s4 2 7 2c4 0 8-2 8-7 0-6-7-15-15-15z"/><ellipse cx="17" cy="27" rx="4.5" ry="6"/><ellipse cx="26" cy="17" rx="4.5" ry="6"/><ellipse cx="38" cy="17" rx="4.5" ry="6"/><ellipse cx="47" cy="27" rx="4.5" ry="6"/>', "tile-ico"),
+    bottle: svg("0 0 64 64", '<path d="M22 30h20v24a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4zM27 30v-7h10v7M32 23v-9h11M43 14v4M27 42h10"/>', "tile-ico"),
+    battery: svg("0 0 64 64", '<rect x="8" y="20" width="42" height="24" rx="4"/><path d="M50 27h5v10h-5M31 24l-6 9h9l-6 9"/>', "tile-ico"),
+    pencil: svg("0 0 64 64", '<path d="M12 52l4-13 27-27 9 9-27 27zM38 17l9 9M16 39l9 9"/>', "tile-ico")
   };
 
   var LOGO =
@@ -220,7 +220,7 @@
     document.querySelectorAll(".rail").forEach(function (r) {
       var t = r.querySelector(".rail-track"); if (!t) return;
       var max = t.scrollWidth - t.clientWidth;
-      r.classList.toggle("at-start", t.scrollLeft <= 2);
+      r.classList.toggle("at-start", t.scrollLeft <= 10);
       r.classList.toggle("at-end", t.scrollLeft >= max - 2);
     });
   }
